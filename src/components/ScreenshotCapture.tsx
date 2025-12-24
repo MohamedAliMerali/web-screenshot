@@ -94,7 +94,7 @@ export default function ScreenshotCapture({
       {/* Capture Zone */}
       <div
         ref={captureRef}
-        className="relative w-full mt-8 bg-white rounded-xl shadow-sm border border-slate-200 p-8 overflow-hidden"
+        className="relative w-full mt-8 bg-white rounded-xl p-8 overflow-hidden"
       >
         <div className="absolute inset-0 bg-slate-50 opacity-50 patterned-bg -z-10" />
 
@@ -104,6 +104,11 @@ export default function ScreenshotCapture({
           </div>
           <div className="max-w-md space-y-2">
             <h3 className="text-xl font-semibold text-slate-900">Capture Zone</h3>
+            <p className="text-slate-500">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium
+              consequatur fugiat iste commodi nostrum ratione, ducimus quae ex porro
+              modi.
+            </p>
             <p className="text-slate-500">
               This is the dedicated area for taking screenshots. Click the button
               above to start selecting a region within this box.

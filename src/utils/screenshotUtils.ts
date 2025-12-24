@@ -41,6 +41,11 @@ export const captureSelectedArea = async (
   }
 
   // Strategy: Capture the specified element, then crop the selected area
+  // Root cause of Y-offset bug: Selection coordinates are relative to the element's border box,
+  // but the visual selection area starts from the padding edge. html-to-image captures the element
+  // including padding, so cropping y-coordinate needs to be adjusted by adding paddingTop to align
+  // the cropped area with the visual selection.
+  // Fix: Add paddingTop to the y-coordinate to shift cropping down to the correct position.
   const dpr = window.devicePixelRatio || 1;
   const scrollX = window.scrollX || window.pageXOffset;
   const scrollY = window.scrollY || window.pageYOffset;
@@ -50,6 +55,11 @@ export const captureSelectedArea = async (
   const elementScrollX = scrollX + elementRect.left;
   const elementScrollY = scrollY + elementRect.top;
 
+  // Get the element's padding to adjust coordinates relative to content box
+  const style = window.getComputedStyle(element);
+  const paddingLeft = parseFloat(style.paddingLeft) || 0;
+  const paddingTop = parseFloat(style.paddingTop) || 0;
+
   // Capture the specified element
   const documentCanvas = await toCanvas(element, {
     pixelRatio: dpr,
@@ -57,10 +67,10 @@ export const captureSelectedArea = async (
       !(el instanceof Element) || !el.hasAttribute("data-html2canvas-ignore"),
   });
 
-  // Convert selection from viewport coordinates to coordinates relative to the element
+  // Convert selection from viewport coordinates to coordinates relative to the element's content box
   const documentRect = {
     x: scrollX + rect.x - elementScrollX,
-    y: scrollY + rect.y - elementScrollY,
+    y: scrollY + rect.y - elementScrollY + paddingTop,
     width: rect.width,
     height: rect.height,
   };
