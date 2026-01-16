@@ -75,7 +75,7 @@ function App() {
               </div>
             </div>
 
-            <div className="flex justify-center">
+            <div className="">
               <ScreenshotCapture onUploadComplete={handleUploadComplete} />
             </div>
           </div>

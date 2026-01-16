@@ -57,7 +57,6 @@ export const captureSelectedArea = async (
 
   // Get the element's padding to adjust coordinates relative to content box
   const style = window.getComputedStyle(element);
-  const paddingLeft = parseFloat(style.paddingLeft) || 0;
   const paddingTop = parseFloat(style.paddingTop) || 0;
 
   // Capture the specified element
@@ -134,6 +133,7 @@ export const uploadScreenshot = async (
   params: Record<string, any> = {}
 ): Promise<Response> => {
   // Use the proxy path defined in vite.config.ts to avoid CORS errors
+  // http://10.29.253.135:9000/v1/ocr // it changes depend on the OCR server
   const endpoint = "/v1/ocr";
 
   const formData = new FormData();

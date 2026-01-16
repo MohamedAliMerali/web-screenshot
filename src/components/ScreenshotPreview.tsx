@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, Upload, X, Loader2 } from "lucide-react";
+import { Upload, X, Loader2 } from "lucide-react";
 import { CaptureResult, uploadScreenshot } from "../utils/screenshotUtils";
 
 interface ScreenshotPreviewProps {
@@ -16,15 +16,6 @@ export default function ScreenshotPreview({
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [uploadSuccess, setUploadSuccess] = useState(false);
-
-  const handleDownload = () => {
-    const link = document.createElement("a");
-    link.href = capture.dataUrl;
-    link.download = `screenshot-${Date.now()}.png`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   const handleUpload = async () => {
     setIsUploading(true);
@@ -99,15 +90,7 @@ export default function ScreenshotPreview({
 
           {!uploadError && !uploadSuccess && <div className="flex-1"></div>}
 
-          <div className="flex gap-3">
-            <button
-              onClick={handleDownload}
-              disabled={isUploading}
-              className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors flex items-center gap-2 font-medium disabled:opacity-50"
-            >
-              <Download size={18} />
-              Download
-            </button>
+          <div className="">
             <button
               onClick={handleUpload}
               disabled={isUploading || uploadSuccess}

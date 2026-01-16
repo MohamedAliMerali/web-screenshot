@@ -10,7 +10,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/v1": {
-        target: "http://192.168.30.135:9000",
+        target: "http://10.29.253.135:9000",
         changeOrigin: true,
         secure: false,
       },
